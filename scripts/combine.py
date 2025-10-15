@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from pathlib import Path
 from typing import Optional, Tuple
+import json
 
 import pandas as pd
 
@@ -122,4 +123,15 @@ def combine_oil_with_energy(oil_csv: Path, extracted_dir: Path, out_dir: Path, t
     out_path = out_dir / "combined.csv"
     combined.to_csv(out_path, index=False)
     print(f"Combined using energy table: {path.name}")
+    # Write metadata for site/pipeline context
+    meta = {
+        "energy_table": path.name,
+        "table_hint": table_name,
+        "row_label_hint": row_label_hint,
+        "column_hint": column_hint,
+        "records": int(len(combined)),
+        "year_min": int(combined["year"].min()) if len(combined) else None,
+        "year_max": int(combined["year"].max()) if len(combined) else None,
+    }
+    (out_dir / "combined.meta.json").write_text(json.dumps(meta, indent=2))
     return out_path

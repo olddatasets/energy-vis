@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Energy + Oil Data Explorer</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Energy + Oil Data Explorer</h1>
+    <p>Visualizing how Brent oil prices relate to world energy metrics extracted from the Statistical Review PDF.</p>
+    <p>
+      Repo: <a href="https://github.com/olddatasets/energy-vis" target="_blank" rel="noopener">olddatasets/energy-vis</a>
+    </p>
+  </header>
+
+  <section>
+    <h2>Overview</h2>
+    <ul>
+      <li><strong>Oil prices:</strong> Brent daily (annual average)</li>
+      <li><strong>Energy series:</strong> detected “Total World” table from the PDF</li>
+      <li><strong>Method:</strong> Extract tables → detect year-indexed series → combine by year</li>
+    </ul>
+    <div id="meta"></div>
+  </section>
+
+  <section>
+    <h2>Interactive Chart</h2>
+    <div id="chart" class="chart"></div>
+  </section>
+
+  <section>
+    <h2>Static Plots</h2>
+    <div class="gallery">
+      <figure>
+        <img src="assets/combined.png" alt="Combined time series" />
+        <figcaption>Dual-axis: Brent average vs energy series (z-score scaled)</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/scatter_regression.png" alt="Scatter with regression" />
+        <figcaption>Scatter with OLS regression line</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>Combined Data</h2>
+    <div id="table"></div>
+  </section>
+
+  <section>
+    <h2>Stats</h2>
+    <div id="stats"></div>
+  </section>
+
+  <section>
+    <h2>Sources</h2>
+    <ul>
+      <li>Brent oil prices dataset: <a href="https://github.com/datasets/oil-prices" target="_blank" rel="noopener">datasets/oil-prices</a></li>
+      <li>Statistical Review PDF: local copy (not published). Extraction via <code>pdfplumber</code>.</li>
+    </ul>
+  </section>
+
+  <script src="main.js"></script>
+</body>
+</html>
+
